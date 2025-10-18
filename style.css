@@ -1,0 +1,264 @@
+:root{
+    --primary-color: #2d00aae7;
+    --secondary-color: #e202d7e7;
+    --thirdary-color: #ffb908e7;
+
+    --weak-color: #ff6b6b;
+    --medium-color: #f7b731;
+    --strong-color: #20bf6b;
+}
+
+*{
+    margin:0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+}
+
+body{
+    background: linear-gradient(0deg,#2d00aae7, #e202d7e7, #ffb908e7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.container{
+    background-color: white;
+    padding: 2.5rem;
+    border: 1rem;
+    box-shadow: 0 0px 100px rgb(255, 255, 255);
+    width: 90%;
+    max-width: 400px;
+    border-radius: 1rem;
+
+}
+
+h1{
+    text-align: center;
+    background: linear-gradient(45deg, var(--primary-color), var(--secondary-color), var(--thirdary-color));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 1.8rem;
+    font-size: 1.8rem;
+    font-weight: 700;
+    position: relative;
+    padding-bottom: 0.5rem;
+}
+
+h1::after{
+    content:"";
+    position:absolute;
+    bottom: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color), var(--thirdary-color));
+    width: 50%;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 5px;
+}
+
+.password-container{
+    margin-bottom: 2rem;
+    background-color: #f8fafc;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    overflow: hidden;
+    box-shadow: 0 0 3px rgba(0,0,0,1);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1rem 0 0;
+}
+
+#password{
+    width: 100%;
+    padding: 1.1rem;
+    padding-right: 50px;
+    border: none;
+    background: transparent;
+    color: #4a5568;
+    letter-spacing: 1px;
+    outline: none;
+    border-radius: 10px;
+}
+
+#copy-btn{
+    cursor: pointer;
+    color: #718096;
+    font-size: 1.2rem;
+    width: 35px;
+    height: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: background-color 0.3s ease;
+}
+
+#copy-btn:hover{
+    color:var(--primary-color);
+}
+
+.options{
+    margin-bottom: 2rem;
+    background-color: #f8fafc;
+    padding: 1.5rem;
+    border-radius: 10px;
+    box-shadow: 0 0 3px rgba(0,0,0,1);
+}
+
+.option{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+
+.option:last-child{
+    margin-bottom: 0;
+}
+
+.option label{
+    font-size: 1rem;
+    color: #4a5568;
+    font-weight: 500;
+}
+
+.range-container{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 60%;
+}
+
+input[type="range"]{
+    height: 5px;
+    accent-color: var(--primary-color);
+    cursor: pointer;
+    flex: 1;
+}
+
+#length-value{
+    font-weight: 600;
+    color: var(--primary-color);
+    text-align: center;
+    background-color: #e2e8f0;
+    border-radius: 5px;
+    width: 30px;
+}
+
+input[type="checkbox"]{
+    width: 20px;
+    width: 20px;
+    padding: 5px;
+    border: 2px solid var(--primary-color);
+    appearance: none;
+    border-radius: 4px;
+    cursor: pointer;
+    outline: none;
+    position: relative;
+    transform: all 0.3s ease;
+}
+
+input[type="checkbox"]:checked{
+    background-color: var(--primary-color);
+}
+
+input[type="checkbox"]:checked::after{
+    content: '✔';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 14px;
+}
+
+button{
+    width: 100%;
+    padding: 1rem;
+    /* create a wide gradient and animate background-position for smooth transition */
+    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color), var(--thirdary-color), var(--primary-color));
+    background-size: 200% 100%;
+    background-position: 0% 50%;
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 10px;
+    transition: transform 0.25s ease, background-position 0.6s ease;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    border: none;
+}
+
+button:hover{
+    transform: translateY(-5px);
+    /* slide the background so the gradient appears to animate */
+    background-position: 100% 50%;
+}
+
+/* keyboard accessibility */
+button:focus{
+    outline: 3px solid rgba(45,0,170,0.18);
+    outline-offset: 3px;
+}
+
+button:active{
+    transform: translateY(0);
+}
+
+.strength-container{
+    margin-top: 0.8rem;
+}
+
+.strength-container p{
+    font-size: 0.9rem;
+    color: #4a5568;
+    margin-bottom: 0.6rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 500;
+}
+
+.strength-label{
+    font-weight: 700;
+    color: var(--primary-color);
+    
+}
+
+.strength-meter{
+    height: 10px;
+    width: 100%;
+    background-color: #e2e8f0;
+    border-radius: 5px;
+    overflow: hidden;
+    margin-top: 0.5rem;
+    box-shadow: inset0 0 0 1px rgba(0,0,0,0.1);
+}
+
+.strength-bar{
+    height: 100%;
+    width: 0;
+    min-width: 5%;
+    background-color: var(--weak-color);
+    transition: all 0.3s;
+    border-radius: 5px;
+}
+
+@media (max-width: 480px){
+    .range-container{
+        width: 70%;
+        padding: 1.8rem;
+    }
+
+    h1{
+        font-size: 1.5rem;
+    }
+
+    .option label {
+        font-size: 0.9rem;
+    }
+}
